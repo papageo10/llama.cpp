@@ -14,7 +14,7 @@ jobs:
           & "$env:RUNNER_TEMP\VulkanSDK-Installer.exe" --accept-licenses --default-answer --confirm-command install
           Add-Content $env:GITHUB_ENV "VULKAN_SDK=C:\VulkanSDK\${env:VULKAN_VERSION}"
       - name: Configure CMake (Vulkan)
-        run: cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release
+        run: cmake -B build -DGGML_VULKAN=ON -DGGML_CPU_ALL_VARIANTS=ON -DCMAKE_BUILD_TYPE=Release
       - name: Build mtmd-cli and server
         run: cmake --build build --config Release -j --target llama-mtmd-cli llama-server
       - name: Package artifacts
