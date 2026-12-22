@@ -4,8 +4,15 @@ on:
 jobs:
   win-vulkan:
     runs-on: windows-latest
+    env:
+      VULKAN_VERSION: 1.4.357.0
     steps:
       - uses: actions/checkout@v4
+      - name: Install Vulkan SDK
+        run: |
+          curl.exe -o $env:RUNNER_TEMP/VulkanSDK-Installer.exe -L "https://sdk.lunarg.com/sdk/download/${env:VULKAN_VERSION}/windows/vulkansdk-windows-X64-${env:VULKAN_VERSION}.exe"
+          & "$env:RUNNER_TEMP\VulkanSDK-Installer.exe" --accept-licenses --default-answer --confirm-command install
+          Add-Content $env:GITHUB_ENV "VULKAN_SDK=C:\VulkanSDK\${env:VULKAN_VERSION}"
       - name: Configure CMake (Vulkan)
         run: cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release
       - name: Build mtmd-cli and server
