@@ -9,7 +9,12 @@ jobs:
       - name: Install Vulkan SDK
         run: choco install vulkansdk -y --no-progress
       - name: Configure CMake (Vulkan)
-        run: cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release
+        shell: pwsh
+        run: |
+          $sdk = Get-ChildItem C:\VulkanSDK -Directory | Sort-Object Name -Descending | Select-Object -First 1
+          $env:VULKAN_SDK = $sdk.FullName
+          Write-Host "VULKAN_SDK=$env:VULKAN_SDK"
+          cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release
       - name: Build mtmd-cli and server
         run: cmake --build build --config Release -j --target llama-mtmd-cli llama-server
       - name: Package artifacts
