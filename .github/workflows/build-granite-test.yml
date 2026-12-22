@@ -1,0 +1,18 @@
+name: build-granite-test
+on:
+  workflow_dispatch:
+jobs:
+  win-vulkan:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake (Vulkan)
+        run: cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release
+      - name: Build mtmd-cli and server
+        run: cmake --build build --config Release -j --target llama-mtmd-cli llama-server
+      - name: Package artifacts
+        run: Compress-Archive -Path build\bin\Release\* -DestinationPath llama-granite-win-vulkan.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: llama-granite-win-vulkan
+          path: llama-granite-win-vulkan.zip
